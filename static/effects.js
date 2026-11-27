@@ -200,6 +200,8 @@ async function motion() {
       onDrag: () => { thrown = true; },
       onRelease: () => { if (!thrown) pokeGopher(); },
     });
+    // A tap is followed by emulated mousedown/mouseup, which the draggable also hears: one tap would poke twice
+    gopher.addEventListener('touchend', event => event.preventDefault());
     // The body hops inside the svg, so it never fights the drag's transform on the svg
     const body = gopher.querySelector('g');
     gopherHop = () => animate(body, { y: [{ to: -26, duration: 180, ease: 'outQuad' }, { to: 0, duration: 600, ease: 'outBounce' }] });
