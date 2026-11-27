@@ -59,30 +59,6 @@ function highlightNav() {
   }
 }
 
-// Isometric stack: the card crossing the middle of the screen lights its layer
-function driveStack() {
-  const grid = document.querySelector('.stack-grid');
-  const diagram = grid?.querySelector('.stack-diagram');
-  if (!diagram) return;
-
-  const cards = $$('.stack-card', grid);
-  const layers = $$('.layer', diagram);
-  const show = id => {
-    for (const layer of layers) layer.classList.toggle('on', id === 'all' || layer.dataset.layer === id);
-    for (const card of cards) card.classList.toggle('active', card.dataset.layer === id);
-    diagram.classList.toggle('solo', id !== 'all');
-  };
-
-  grid.classList.add('live');
-  diagram.classList.add('live');
-  show('all');
-
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) show(entry.target.dataset.layer);
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  for (const card of cards) observer.observe(card);
-}
-
 function splitLetters() {
   for (const element of $$('[data-split]')) {
     const letters = [...element.textContent].map((character, index) => {
@@ -119,6 +95,22 @@ function countUp() {
 
   for (const element of $$('[data-count]')) {
     element.textContent = element.dataset.from ?? '0';
+    observer.observe(element);
+  }
+}
+
+// Content rises in as it scrolls into view; what arrives together is staggered
+function reveal() {
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+      entry.target.style.setProperty('--d', Math.min(index, 6)); // a tall screen fills at once: don't make the last one wait
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  for (const element of $$('.wrap > h2, .section-head, .about-grid > div, .stats > div, .job, .project, .stack-card, .setup-grid > *, .contact-grid > *')) {
+    element.classList.add('rv');
     observer.observe(element);
   }
 }
@@ -258,9 +250,9 @@ addEventListener('beforeprint', () => {
 startClocks();
 watchScroll();
 highlightNav();
-driveStack();
 
 if (fx) {
+  reveal();
   splitLetters();
   countUp();
   gopherEyes();
