@@ -94,6 +94,10 @@ function addCopyButtons(root) {
         button.textContent = t('js.copied', 'Copied');
       } catch {
         button.textContent = t('js.failed', 'Failed');
+        // Shake on error; html.fx is absent when the visitor prefers reduced motion
+        if (document.documentElement.classList.contains('fx')) {
+          button.animate({ translate: ['0', '-4px', '4px', '-4px', '4px', '0'] }, { duration: 400, easing: 'ease-out' });
+        }
       }
       setTimeout(() => { button.textContent = t('js.copy', 'Copy'); }, 2000);
     });

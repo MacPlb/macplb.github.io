@@ -12,8 +12,8 @@
 :root {
     --ink: #1a1a2e;
     --ink-2: #141426;
-    --paper: #f3f0ea;
-    --paper-2: #fbf9f5;
+    --paper: #ececf0;
+    --paper-2: #f7f7f9;
     --text: #ececf1;
     --accent: #a77bff;
     --accent-2: #d6acff;
@@ -179,8 +179,7 @@ section {
 }
 
 .site-header.scrolled {
-    background: rgba(20, 20, 38, .82);
-    backdrop-filter: blur(14px);
+    background: var(--ink-2);
     border-color: rgba(255, 255, 255, .08);
 }
 
@@ -253,6 +252,7 @@ nav {
     border-radius: 6px;
     font: inherit;
     cursor: pointer;
+    transition: scale .15s ease-out;
 }
 
 .lang button:hover {
@@ -280,6 +280,33 @@ nav {
 .nav-links a:hover::before,
 .nav-links a.active::before {
     opacity: 1;
+}
+
+/* One ">" that effects.js slides to the active link; the wide nav row only */
+.nav-marker {
+    display: none;
+}
+
+@media (min-width: 961px) {
+    nav {
+        position: relative;
+    }
+
+    .nav-marker {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 0;
+        translate: 0 -50%;
+        color: var(--accent);
+        font: .85rem var(--f-mono);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav.has-marker .nav-links a.active::before {
+        opacity: 0;
+    }
 }
 
 .site-header .pill {
@@ -360,8 +387,9 @@ nav {
     }
 }
 
+/* Enters from .97, never from 0 */
 @keyframes menu-in {
-    from { opacity: 0; translate: 0 -8px; }
+    from { opacity: 0; scale: .97; }
 }
 
 /* Narrow phones: the header pill drops its arrow so logo, menu and Contact fit */
@@ -399,6 +427,7 @@ nav {
     border: 1px solid rgba(255, 255, 255, .3);
     border-radius: 50%;
     cursor: pointer;
+    transition: scale .15s ease-out;
 }
 
 .menu-btn span,
@@ -456,7 +485,16 @@ nav:has(:popover-open) .menu-btn span::after {
     font: 600 1rem var(--f-sans);
     border: 1px solid transparent;
     border-radius: 999px;
-    transition: background-color .3s, border-color .3s, color .3s;
+    transition: background-color .3s, border-color .3s, color .3s, scale .15s ease-out;
+}
+
+/* Press feedback; `scale` composes with the hover transforms */
+.pill:active,
+.lang button:active,
+.menu-btn:active,
+.copy:active,
+a.project:active {
+    scale: .97;
 }
 
 .pill:hover {
@@ -505,54 +543,13 @@ nav:has(:popover-open) .menu-btn span::after {
     height: 54px;
 }
 
-/* Section labels and headings */
-.label {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    margin: 0 0 1.5rem;
-    color: var(--fg-2);
-    font: 600 .75rem var(--f-mono);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-}
-
-.label span {
-    color: var(--acc);
-}
-
-.label::after {
-    content: "";
-    width: 3rem;
-    height: 1px;
-    background: var(--line-2);
-}
-
+/* Headings */
 h2 {
     max-width: 16ch;
     margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
     font-size: var(--t-h2);
     line-height: 1;
     letter-spacing: -.035em;
-}
-
-h2 em {
-    color: var(--acc);
-    font: 700 .95em var(--f-term);
-    letter-spacing: -.03em;
-}
-
-/* Terminal cursor instead of a full stop */
-h2::after {
-    content: "\2060_"; /* word joiner: the cursor never wraps onto its own line */
-    margin-left: .04em;
-    color: var(--acc);
-    font-family: var(--f-mono);
-    font-weight: 400;
-}
-
-.fx h2::after {
-    animation: blink 1.1s steps(1) infinite;
 }
 
 .meta {
@@ -610,16 +607,6 @@ h2::after {
     text-align: center;
 }
 
-.rain {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    opacity: .4;
-    mask-image: radial-gradient(ellipse 55% 45% at 50% 48%, rgba(0, 0, 0, .15), #000);
-}
-
 .hero-inner {
     flex: 1;
     display: flex;
@@ -660,7 +647,6 @@ h2::after {
     color: var(--accent);
     font: 700 1em var(--f-term);
     letter-spacing: 0;
-    text-shadow: 0 0 .4em rgba(167, 123, 255, .35);
 }
 
 .surname .cursor {
@@ -716,9 +702,7 @@ h2::after {
     padding: 1.1rem 0 1.3rem;
     list-style: none;
     color: var(--fg-2);
-    font: 600 .72rem var(--f-mono);
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    font: .8rem var(--f-mono);
     border-top: 1px solid var(--line);
 }
 
@@ -734,13 +718,75 @@ h2::after {
     right: clamp(.25rem, 3vw, 3rem);
     bottom: 100%;
     width: clamp(64px, 6vw, 104px);
-    overflow: hidden;
+    clip-path: inset(-100vh -100vw 0); /* only the burrow edge clips, so it can be pulled up and sideways */
 }
 
 .gopher svg {
     display: block;
     width: 100%;
     height: auto;
+    overflow: visible; /* room for the hop */
+    cursor: pointer;
+}
+
+/* Easter egg: what the gopher says when poked (effects.js) */
+.gopher-say {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 2.25rem);
+    width: max-content;
+    max-width: min(18rem, 80vw);
+    padding: .55rem .8rem;
+    color: var(--text);
+    background: var(--ink-2);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    font: .8rem/1.45 var(--f-mono);
+    text-align: left;
+    opacity: 0;
+    scale: .97;
+    transform-origin: 85% 100%;
+    transition: opacity .2s, scale .2s ease-out;
+    pointer-events: none;
+}
+
+.gopher-say.shown {
+    opacity: 1;
+    scale: 1;
+}
+
+.gopher-say .by {
+    margin-top: .3rem;
+    color: var(--accent-2);
+}
+
+.gopher-say::after {
+    content: "";
+    position: absolute;
+    right: 1.6rem;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    border: solid var(--accent);
+    border-width: 0 1px 1px 0;
+    rotate: 45deg;
+}
+
+/* Phones: beside the gopher, not over the hero buttons */
+@media (max-width: 760px) {
+    .gopher-say {
+        right: calc(100% + .75rem);
+        bottom: .25rem;
+        max-width: calc(100vw - 9rem);
+        transform-origin: 100% 50%;
+    }
+
+    .gopher-say::after {
+        right: -6px;
+        bottom: calc(50% - 5px);
+        border-width: 1px 1px 0 0;
+    }
 }
 
 .gopher .eye {
@@ -785,17 +831,16 @@ h2::after {
     animation-delay: calc(var(--i) * 110ms + 300ms);
 }
 
+/* Typed by clipping, not by animating width, so nothing reflows */
 .fx .typed {
     display: inline-block;
-    width: calc(var(--n) * 1ch);
-    overflow: hidden;
     white-space: nowrap;
-    vertical-align: bottom;
     animation: type calc(var(--n) * 70ms) steps(var(--n)) .5s both;
 }
 
 @keyframes type {
-    from { width: 0; }
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
 }
 
 .fx .hero-title .ch {
@@ -814,53 +859,6 @@ h2::after {
 
 @keyframes rise {
     from { opacity: 0; translate: 0 28px; }
-}
-
-/* RGB-split glitch on the surname every few seconds */
-.glitch {
-    position: relative;
-    display: inline-block;
-}
-
-.glitch::before,
-.glitch::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.glitch::before {
-    color: var(--accent-2);
-}
-
-.glitch::after {
-    color: var(--accent-ink);
-}
-
-.fx .glitch::before {
-    animation: glitch-a 7s steps(1) 2.4s infinite;
-}
-
-.fx .glitch::after {
-    animation: glitch-b 7s steps(1) 2.4s infinite;
-}
-
-@keyframes glitch-a {
-    0%, 100% { opacity: 0; }
-    90% { opacity: .85; translate: -.04em 0; clip-path: inset(12% 0 58% 0); }
-    92% { translate: .03em 0; clip-path: inset(58% 0 18% 0); }
-    94% { translate: -.02em 0; clip-path: inset(32% 0 44% 0); }
-    96% { opacity: 0; }
-}
-
-@keyframes glitch-b {
-    0%, 100% { opacity: 0; }
-    90% { opacity: .85; translate: .04em 0; clip-path: inset(62% 0 8% 0); }
-    92% { translate: -.03em 0; clip-path: inset(8% 0 70% 0); }
-    94% { translate: .02em 0; clip-path: inset(44% 0 30% 0); }
-    96% { opacity: 0; }
 }
 
 /* About */
@@ -917,44 +915,7 @@ h2::after {
 
 .stats dt {
     color: var(--fg-2);
-    font: 600 .72rem/1.5 var(--f-mono);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-/* Tech marquee between sections */
-.marquee {
-    padding: 1.15rem 0;
-    overflow: hidden;
-    color: var(--ink);
-    background: var(--accent);
-}
-
-.marquee-track {
-    display: flex;
-    width: max-content;
-}
-
-.fx .marquee-track {
-    animation: marquee 45s linear infinite;
-}
-
-.marquee span {
-    font-size: clamp(1.2rem, 1rem + 1.2vw, 2rem);
-    font-weight: 800;
-    letter-spacing: -.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.marquee span::after {
-    content: "/";
-    margin-inline: 1.5rem;
-    opacity: .5;
-}
-
-@keyframes marquee {
-    to { translate: -50% 0; }
+    font: .85rem/1.5 var(--f-mono);
 }
 
 /* Experience accordion */
@@ -1131,7 +1092,7 @@ h2::after {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--r);
-    transition: transform .7s var(--ease);
+    transition: transform .7s var(--ease), scale .15s ease-out;
 }
 
 a.project:hover {
@@ -1140,21 +1101,6 @@ a.project:hover {
 
 .project:hover {
     transform: translateY(-6px);
-}
-
-/* Spotlight that follows the pointer (effects.js sets --mx/--my) */
-.project::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(106, 46, 232, .1), transparent 60%);
-    opacity: 0;
-    transition: opacity .4s;
-    pointer-events: none;
-}
-
-.project:hover::after {
-    opacity: 1;
 }
 
 /* Real screenshot; full-width cards put it beside the text on wide screens */
@@ -1201,9 +1147,7 @@ a.project:hover {
     margin: 1.25rem .7rem 0;
     padding: 0;
     list-style: none;
-    font: 600 .66rem var(--f-mono);
-    letter-spacing: .06em;
-    text-transform: uppercase;
+    font: .75rem var(--f-mono);
 }
 
 .labels li {
@@ -1337,7 +1281,7 @@ a.project:hover {
 
 .layer {
     --c: var(--accent);
-    transition: opacity .5s, transform .7s var(--ease), filter .7s;
+    transition: opacity .5s, transform .7s var(--ease);
 }
 
 .layer .top {
@@ -1382,22 +1326,6 @@ a.project:hover {
 
 .live.solo .layer.on {
     transform: translateY(-12px);
-    filter: drop-shadow(0 0 10px var(--c));
-}
-
-.bus {
-    stroke: var(--accent);
-    stroke-width: 2;
-    stroke-dasharray: 3 9;
-    opacity: .7;
-}
-
-.fx .bus {
-    animation: flow .8s linear infinite;
-}
-
-@keyframes flow {
-    to { stroke-dashoffset: -12; }
 }
 
 /* Setup */
@@ -1426,7 +1354,7 @@ a.project:hover {
 .terminal {
     overflow: hidden;
     color: var(--text);
-    background: var(--ink-2);
+    background: #171626; /* the fastfetch screenshot's own background, so the image has no edge */
     border: 1px solid rgba(255, 255, 255, .1);
     border-radius: 14px;
     box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .65);
@@ -1574,47 +1502,6 @@ footer a {
     color: var(--fg);
 }
 
-/* Scroll reveal: effects.js adds .reveal, then .in when on screen.
-   Uses the translate property so hover transforms are left alone. */
-.fx .reveal:not(.in) {
-    opacity: 0;
-}
-
-.fx .reveal.in {
-    animation: rise 1s var(--ease) var(--d, 0ms) both;
-}
-
-/* Headings rise word by word from behind a mask */
-.fx h2.reveal:not(.in) {
-    opacity: 1;
-}
-
-.fx h2.reveal.in {
-    animation: none;
-}
-
-/* clip-path, not overflow: hidden, so each word keeps its text baseline and
-   mixed fonts (the Go Mono accent word) line up */
-.word {
-    display: inline-block;
-    padding-block: .1em;
-    margin-block: -.1em;
-    clip-path: inset(0);
-}
-
-.word > span {
-    display: inline-block;
-}
-
-.fx h2.reveal .word > span {
-    translate: 0 110%;
-    transition: translate 1s var(--ease) calc(var(--i) * 70ms);
-}
-
-.fx h2.reveal.in .word > span {
-    translate: 0 0;
-}
-
 /* Inner pages */
 .page {
     padding: calc(var(--nav-h) + clamp(2rem, 5vw, 4rem)) 0 var(--sec);
@@ -1712,10 +1599,6 @@ footer a {
     font-size: 1.75rem;
 }
 
-.post-body h2::after {
-    content: none;
-}
-
 .post-body h3 {
     margin: 2rem 0 .75rem;
     font-size: 1.3rem;
@@ -1782,6 +1665,7 @@ footer a {
     border: 1px solid var(--line);
     border-radius: 999px;
     cursor: pointer;
+    transition: scale .15s ease-out;
 }
 
 .copy:hover {
@@ -1900,11 +1784,9 @@ footer a {
 
     .site-header,
     .skip-link,
-    .rain,
     .cursor,
     .actions,
     .hero-strip,
-    .marquee,
     .stack-sticky,
     .shot,
     .go,
@@ -1936,19 +1818,11 @@ footer a {
         font-size: 28pt;
     }
 
-    .hero-title .surname {
-        text-shadow: none;
-    }
-
     h2,
     h2.huge {
         max-width: none;
         margin-bottom: .75rem;
         font-size: 16pt;
-    }
-
-    h2::after {
-        content: none;
     }
 
     .about-grid .statement {

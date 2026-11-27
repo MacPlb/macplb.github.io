@@ -1,9 +1,12 @@
 // Visual effects only. Every page reads fine without this file: content is in
 // the HTML and the motion styles only apply under html.fx, which the inline
 // script in <head> sets unless the visitor prefers reduced motion.
+import { t } from './i18n.js';
+
 const fx = document.documentElement.classList.contains('fx');
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const scrollHooks = [];
+let navMoved = () => {}; // set by motion() once anime.js has loaded
 
 const clockFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
 
@@ -47,6 +50,7 @@ function highlightNav() {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries.filter(entry => entry.isIntersecting)) {
       for (const [id, link] of links) link.classList.toggle('active', id === entry.target.id);
+      navMoved(links.get(entry.target.id));
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   for (const id of links.keys()) {
@@ -79,33 +83,6 @@ function driveStack() {
   for (const card of cards) observer.observe(card);
 }
 
-// Wraps every word in <span class="word"><span>…</span></span>, keeping inline elements such as <em>
-function splitWords(element) {
-  for (const node of [...element.childNodes]) {
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      splitWords(node);
-      continue;
-    }
-    if (node.nodeType !== Node.TEXT_NODE) continue;
-
-    const fragment = document.createDocumentFragment();
-    for (const part of node.textContent.split(/(\s+)/)) {
-      if (!part) continue;
-      if (/^\s+$/.test(part)) {
-        fragment.append(' ');
-        continue;
-      }
-      const word = document.createElement('span');
-      word.className = 'word';
-      const inner = document.createElement('span');
-      inner.textContent = part;
-      word.append(inner);
-      fragment.append(word);
-    }
-    node.replaceWith(fragment);
-  }
-}
-
 function splitLetters() {
   for (const element of $$('[data-split]')) {
     const letters = [...element.textContent].map((character, index) => {
@@ -116,30 +93,6 @@ function splitLetters() {
       return span;
     });
     element.replaceChildren(...letters);
-  }
-}
-
-function reveal() {
-  const selector = 'main h2, .label, .job, .project, .stats > div, .stack-card, .terminal, .about-grid p, .setup-grid > div > p, .contact-lead, .section-head .pill';
-  const targets = $$(selector).filter(element => !element.closest('.hero'));
-
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('in');
-      observer.unobserve(entry.target);
-    }
-  }, { rootMargin: '0px 0px -12% 0px' });
-
-  for (const element of targets) {
-    if (element.matches('h2')) {
-      splitWords(element);
-      $$('.word > span', element).forEach((word, index) => word.style.setProperty('--i', index));
-    }
-    const peers = [...element.parentElement.children].filter(child => child.matches(selector));
-    element.style.setProperty('--d', `${Math.min(peers.indexOf(element), 6) * 90}ms`);
-    element.classList.add('reveal');
-    observer.observe(element);
   }
 }
 
@@ -170,58 +123,6 @@ function countUp() {
   }
 }
 
-// cmatrix-style glyph rain behind the hero; stops drawing once the hero is off screen
-function rain() {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-
-  const canvas = document.createElement('canvas');
-  canvas.className = 'rain';
-  canvas.setAttribute('aria-hidden', 'true');
-  hero.prepend(canvas);
-
-  const context = canvas.getContext('2d');
-  const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789{}[]<>/=+*#$;:λ';
-  const size = 18;
-  let width = 0;
-  let height = 0;
-  let drops = [];
-  let running = false;
-  let last = 0;
-
-  const resize = () => {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    ({ width, height } = hero.getBoundingClientRect());
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.font = `${size}px 'JetBrains Mono', monospace`;
-    drops = Array.from({ length: Math.ceil(width / size) }, (_, index) => drops[index] ?? Math.random() * -40);
-  };
-
-  const draw = now => {
-    if (!running) return;
-    requestAnimationFrame(draw);
-    if (now - last < 55) return; // ~18 fps is plenty for rain and keeps the CPU idle
-    last = now;
-
-    context.fillStyle = 'rgba(26, 26, 46, 0.16)'; // fade towards --ink for the trails
-    context.fillRect(0, 0, width, height);
-    drops.forEach((row, column) => {
-      context.fillStyle = Math.random() < 0.05 ? '#e9dcff' : '#a77bff';
-      context.fillText(glyphs[Math.random() * glyphs.length | 0], column * size, row * size);
-      drops[column] = row * size > height && Math.random() > 0.97 ? 0 : row + 1;
-    });
-  };
-
-  new ResizeObserver(resize).observe(hero);
-  new IntersectionObserver(([entry]) => {
-    const wasRunning = running;
-    running = entry.isIntersecting;
-    if (running && !wasRunning) requestAnimationFrame(draw);
-  }).observe(hero);
-}
-
 // The hero gopher's pupils follow the pointer
 function gopherEyes() {
   const eyes = $$('.gopher .eye').map(eye => ({ white: eye.querySelector('circle'), pupil: eye.querySelector('.pupil') }));
@@ -250,14 +151,96 @@ function gopherEyes() {
   }, { passive: true });
 }
 
-// Pointer position for the card spotlight
-document.addEventListener('pointermove', event => {
-  const card = event.target.closest?.('.project');
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty('--mx', `${event.clientX - box.left}px`);
-  card.style.setProperty('--my', `${event.clientY - box.top}px`);
-}, { passive: true });
+// Easter egg: poke the gopher and it quotes a philosopher (and hops, when motion is allowed).
+// Polish and German are the gopher.q1… keys in i18n.js; the author follows the " — ".
+const quotes = [
+  'Without music, life would be a mistake. — Nietzsche',
+  'Beauty will save the world. — Dostoevsky',
+  'He who has a why to live can bear almost any how. — Nietzsche',
+  'Man is a creature that can get used to anything. — Dostoevsky',
+  'If you gaze long into an abyss, the abyss also gazes into you. — Nietzsche',
+  "To go wrong in one's own way is better than to go right in someone else's. — Dostoevsky",
+  'One must still have chaos in oneself to give birth to a dancing star. — Nietzsche',
+  'One must imagine Sisyphus happy. — Camus',
+  'Life can only be understood backwards; but it must be lived forwards. — Kierkegaard',
+  'Whereof one cannot speak, thereof one must be silent. — Wittgenstein',
+];
+let said = -1;
+let hideBubble;
+let gopherHop = () => {}; // set by motion() once anime.js has loaded
+
+function pokeGopher() {
+  const gopher = document.querySelector('.gopher');
+  let bubble = gopher.querySelector('.gopher-say');
+  if (!bubble) {
+    bubble = document.createElement('div'); // not a span: .hero-strip styles its spans
+    bubble.className = 'gopher-say';
+    gopher.append(bubble);
+  }
+  said = (said + 1) % quotes.length;
+  const [quote, author] = t(`gopher.q${said + 1}`, quotes[said]).split(' — ');
+  const by = document.createElement('div');
+  by.className = 'by';
+  by.textContent = `— ${author}`;
+  bubble.replaceChildren(quote, by);
+  bubble.classList.add('shown');
+  clearTimeout(hideBubble);
+  hideBubble = setTimeout(() => bubble.classList.remove('shown'), Math.max(4000, quote.length * 75)); // time to read
+  gopherHop();
+}
+
+// Motion built on anime.js, which only loads when html.fx is set
+async function motion() {
+  const { animate, createDraggable, spring, stagger, utils } = await import('./vendor/anime.esm.min.js');
+
+  // Pull the gopher out of its burrow: bounds of 0 on every side make it resist the drag
+  // (rubber banding), and on release it springs back carrying the throw's velocity.
+  // A release without a drag counts as a poke (the drag swallows the click event).
+  const gopher = document.querySelector('.gopher svg');
+  if (gopher) {
+    let thrown = false;
+    createDraggable(gopher, {
+      container: [0, 0, 0, 0],
+      containerFriction: .7,
+      releaseStiffness: 220,
+      releaseDamping: 10,
+      onGrab: () => { thrown = false; },
+      onDrag: () => { thrown = true; },
+      onRelease: () => { if (!thrown) pokeGopher(); },
+    });
+    // The body hops inside the svg, so it never fights the drag's transform on the svg
+    const body = gopher.querySelector('g');
+    gopherHop = () => animate(body, { y: [{ to: -26, duration: 180, ease: 'outQuad' }, { to: 0, duration: 600, ease: 'outBounce' }] });
+  }
+
+  // One ">" slides along the nav to the section in view (wide nav row only, see CSS)
+  const nav = document.querySelector('nav');
+  const marker = document.createElement('span');
+  marker.className = 'nav-marker';
+  marker.setAttribute('aria-hidden', 'true');
+  marker.textContent = '>';
+  nav.append(marker);
+  nav.classList.add('has-marker');
+  let current = document.querySelector('.nav-links a.active');
+  const left = link => link.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+  const place = () => current && utils.set(marker, { x: left(current), opacity: 1 });
+  navMoved = link => {
+    if (!link || link === current) return;
+    const first = !current;
+    current = link;
+    if (first) place();
+    else animate(marker, { x: left(link), ease: spring({ bounce: .25, duration: 450 }) });
+  };
+  place();
+  addEventListener('resize', place);
+  document.fonts.ready.then(place);
+
+  // Phone menu: the links follow the panel in, each from .97
+  document.getElementById('menu')?.addEventListener('toggle', event => {
+    if (event.newState !== 'open') return;
+    animate([...event.target.children], { opacity: { from: 0 }, scale: { from: .97 }, delay: stagger(30), duration: 300, ease: 'outQuad' });
+  });
+}
 
 // Close the phone menu once a section is picked
 document.getElementById('menu')?.addEventListener('click', event => {
@@ -279,8 +262,9 @@ driveStack();
 
 if (fx) {
   splitLetters();
-  reveal();
   countUp();
-  rain();
   gopherEyes();
+  motion();
+} else {
+  document.querySelector('.gopher svg')?.addEventListener('click', pokeGopher);
 }

@@ -22,8 +22,7 @@ const strings = {
     'strip.role': 'Stanowisko <span>Software Developer @ i4B</span>',
     'strip.status': 'Status <span>Nie szukam pracy · chętnie porozmawiam</span>',
 
-    'about.label': '<span>01</span>O mnie',
-    'about.title': 'O <em>mnie</em>',
+    'about.title': 'O mnie',
     'about.statement': 'Z .NET zacząłem w 2022 roku na stażu w GlobalLogic, a w 2023 dołączyłem do i4B jako praktykant. Dziś pracuję tam jako programista. Zajmuję się głównie architekturą backendu w C#, zawsze na najnowszym .NET – piszę w nim od wersji 6.',
     'about.more': 'Poza .NET piszę w Pythonie, używając Django i FastAPI do API, oraz w Go: Gin do webowych API i Bubble Tea do aplikacji terminalowych. Obecnie uczę się Blazora, żeby tworzyć frontend bez wychodzenia poza .NET. Po pracy kolekcjonuję płyty winylowe i zegarki mechaniczne, gram w retro gry (głównie Nintendo) i tworzę pixel art.',
     'stat.requests': 'zapytań dziennie do mojego API gRPC',
@@ -31,8 +30,7 @@ const strings = {
     'stat.languages': 'języki na produkcji: C#, Python, TypeScript',
     'stat.machines': 'maszyny z NixOS z jednego flake’a',
 
-    'exp.label': '<span>02</span>Doświadczenie',
-    'exp.title': 'Gdzie <em>pracowałem</em>',
+    'exp.title': 'Gdzie pracowałem',
     'job.intern': 'Stażysta',
     'job1.date': 'paź 2023 – obecnie',
     'job2.date': 'lip 2023 – paź 2023',
@@ -44,8 +42,7 @@ const strings = {
     'job2.body': 'Rozwój backendu i praca z bazami SQL w C# i .NET.',
     'job3.body': 'Projekty backendowe w C# i .NET, na co dzień z Gitem, SQL i Jirą.',
 
-    'proj.label': '<span>03</span>Projekty',
-    'proj.title': 'Co <em>zbudowałem</em>',
+    'proj.title': 'Co zbudowałem',
     'proj.all': 'Wszystkie repozytoria',
     'label.work': 'Praca',
     'label.plugin': 'Wtyczka JetBrains',
@@ -63,8 +60,7 @@ const strings = {
     'proj.nix.alt': 'Pulpit niri z fastfetch, Neovimem edytującym paletę kolorów kitty i launcherem aplikacji Noctalia',
     'proj.nix.text': 'Moje systemy NixOS i dotfiles: jeden flake buduje desktop i laptopa w palecie kolorów, której używa ta strona.',
 
-    'stack.label': '<span>04</span>Technologie',
-    'stack.title': 'Z czym <em>pracuję</em>',
+    'stack.title': 'Z czym pracuję',
     'stack.all.title': 'Cały stack',
     'stack.all.text': 'Wszystko, z czym pracuję, od testów aż po system operacyjny. Przewijaj dalej, a każda warstwa się podświetli.',
     'stack.infra.title': 'Linux i chmura',
@@ -88,21 +84,19 @@ const strings = {
     'layer.arch': 'architektura',
     'layer.quality': 'testy i telemetria',
 
-    'setup.title': 'Działa na <em>NixOS</em>',
+    'setup.title': 'Działa na NixOS',
     'setup.p1': 'Używam NixOS na dwóch maszynach, nietzsche (desktop) i dostoyevsky (laptop), zbudowanych z jednego flake’a: kompozytor Wayland niri z powłoką Noctalia, kitty, LazyVim i reszta moich narzędzi.',
     'setup.p2': 'Moduły to pliki flake-parts importowane automatycznie, dotfiles są linkowane na miejsce bez Home Managera, a przypięte wejścia sprawiają, że ta sama konfiguracja zawsze buduje ten sam system. Jedna paleta kolorów stylizuje terminal, GTK, Qt, Neovima i tę stronę.',
     'setup.config': 'Zobacz konfigurację',
     'setup.alt': 'Wynik fastfetch w kitty: NixOS 26.05 z kompozytorem niri na AMD Ryzen 5 7500F i Radeon RX 7700 XT',
 
-    'posts.label': '<span>//</span>Blog',
-    'posts.latest': 'Najnowsze <em>wpisy</em>',
+    'posts.latest': 'Najnowsze wpisy',
     'posts.all': 'Wszystkie wpisy &rarr;',
     'posts.title': 'Wpisy',
     'posts.none': 'Na razie nie ma wpisów.',
     'post.loading': 'Wczytywanie…',
 
-    'contact.label': '<span>06</span>Kontakt',
-    'contact.title': 'Szukasz <em>programisty</em>?',
+    'contact.title': 'Szukasz programisty?',
     'contact.lead': 'Najszybciej skontaktujesz się ze mną mailowo.',
     'contact.location': 'Koszalin, Polska · otwarty na pracę zdalną',
 
@@ -125,6 +119,16 @@ const strings = {
     'js.minRead': 'min czytania',
     'js.photosSoon': 'Zdjęcia już wkrótce.',
     'js.collectionError': 'Nie udało się wczytać kolekcji.',
+    'gopher.q1': 'Bez muzyki życie byłoby błędem. — Nietzsche',
+    'gopher.q2': 'Piękno zbawi świat. — Dostojewski',
+    'gopher.q3': 'Kto ma po co żyć, zniesie prawie każde jak. — Nietzsche',
+    'gopher.q4': 'Człowiek to istota, która do wszystkiego przywyka. — Dostojewski',
+    'gopher.q5': 'Gdy długo spoglądasz w otchłań, otchłań spogląda również w ciebie. — Nietzsche',
+    'gopher.q6': 'Lepiej błądzić po swojemu, niż mieć rację po cudzemu. — Dostojewski',
+    'gopher.q7': 'Trzeba mieć w sobie chaos, by zrodzić tańczącą gwiazdę. — Nietzsche',
+    'gopher.q8': 'Trzeba wyobrażać sobie Syzyfa szczęśliwym. — Camus',
+    'gopher.q9': 'Życie można zrozumieć tylko wstecz, ale żyć trzeba naprzód. — Kierkegaard',
+    'gopher.q10': 'O czym nie można mówić, o tym trzeba milczeć. — Wittgenstein',
   },
 
   de: {
@@ -146,8 +150,7 @@ const strings = {
     'strip.role': 'Rolle <span>Softwareentwickler @ i4B</span>',
     'strip.status': 'Status <span>Nicht auf Jobsuche · offen für Gespräche</span>',
 
-    'about.label': '<span>01</span>Über mich',
-    'about.title': 'Über <em>mich</em>',
+    'about.title': 'Über mich',
     'about.statement': 'Mit .NET habe ich 2022 als Trainee bei GlobalLogic angefangen, 2023 kam ich als Praktikant zu i4B, wo ich heute als Softwareentwickler arbeite. Mein Schwerpunkt ist Backend-Architektur in C#, immer auf dem neuesten .NET: Ich entwickle damit seit .NET 6.',
     'about.more': 'Neben .NET schreibe ich Python, mit Django und FastAPI für APIs, und Go, mit Gin für Web-APIs und Bubble Tea für Terminal-Apps. Zurzeit lerne ich Blazor, um Frontends zu bauen, ohne den .NET-Stack zu verlassen. Privat sammle ich Schallplatten und mechanische Uhren, spiele Retro-Games (meist Nintendo) und mache Pixel-Art.',
     'stat.requests': 'Anfragen pro Tag an meine gRPC-API',
@@ -155,8 +158,7 @@ const strings = {
     'stat.languages': 'Sprachen in Produktion: C#, Python, TypeScript',
     'stat.machines': 'NixOS-Rechner aus einem Flake',
 
-    'exp.label': '<span>02</span>Erfahrung',
-    'exp.title': 'Berufliche <em>Stationen</em>',
+    'exp.title': 'Berufliche Stationen',
     'job.intern': 'Praktikant',
     'job1.date': 'Okt. 2023 – heute',
     'job2.date': 'Juli 2023 – Okt. 2023',
@@ -168,8 +170,7 @@ const strings = {
     'job2.body': 'Backend-Entwicklung und Arbeit mit SQL-Datenbanken in C# und .NET.',
     'job3.body': 'Backend-Projekte in C# und .NET, im Alltag mit Git, SQL und Jira.',
 
-    'proj.label': '<span>03</span>Projekte',
-    'proj.title': 'Was ich <em>gebaut</em> habe',
+    'proj.title': 'Was ich gebaut habe',
     'proj.all': 'Alle Repositories',
     'label.work': 'Beruflich',
     'label.plugin': 'JetBrains-Plugin',
@@ -187,8 +188,7 @@ const strings = {
     'proj.nix.alt': 'niri-Desktop mit fastfetch, Neovim beim Bearbeiten der kitty-Farbpalette und dem Noctalia-App-Launcher',
     'proj.nix.text': 'Meine NixOS-Systeme und Dotfiles: Ein Flake baut Desktop und Laptop, gestaltet mit der Farbpalette dieser Seite.',
 
-    'stack.label': '<span>04</span>Stack',
-    'stack.title': 'Womit ich <em>arbeite</em>',
+    'stack.title': 'Womit ich arbeite',
     'stack.all.title': 'Der ganze Stack',
     'stack.all.text': 'Alles, womit ich arbeite, von den Tests bis hinunter zum Betriebssystem. Scrollen Sie weiter, und jede Schicht leuchtet auf.',
     'stack.infra.title': 'Linux &amp; Cloud',
@@ -209,21 +209,19 @@ const strings = {
     'layer.arch': 'architektur',
     'layer.quality': 'tests &amp; telemetrie',
 
-    'setup.title': 'Läuft auf <em>NixOS</em>',
+    'setup.title': 'Läuft auf NixOS',
     'setup.p1': 'Ich nutze NixOS auf zwei Rechnern, nietzsche (Desktop) und dostoyevsky (Laptop), beide aus einem Flake gebaut: der Wayland-Compositor niri mit der Noctalia-Shell, kitty, LazyVim und der Rest meiner Tools.',
     'setup.p2': 'Module sind flake-parts-Dateien, die automatisch importiert werden, Dotfiles werden ohne Home Manager verlinkt, und gepinnte Inputs sorgen dafür, dass dieselbe Konfiguration immer dasselbe System baut. Eine Farbpalette gestaltet Terminal, GTK, Qt, Neovim und diese Seite.',
     'setup.config': 'Zur Konfiguration',
     'setup.alt': 'fastfetch-Ausgabe in kitty: NixOS 26.05 mit dem Compositor niri auf einem AMD Ryzen 5 7500F und einer Radeon RX 7700 XT',
 
-    'posts.label': '<span>//</span>Blog',
-    'posts.latest': 'Neueste <em>Beiträge</em>',
+    'posts.latest': 'Neueste Beiträge',
     'posts.all': 'Alle Beiträge &rarr;',
     'posts.title': 'Beiträge',
     'posts.none': 'Noch keine Beiträge.',
     'post.loading': 'Wird geladen…',
 
-    'contact.label': '<span>06</span>Kontakt',
-    'contact.title': 'Suchen Sie einen <em>Entwickler</em>?',
+    'contact.title': 'Suchen Sie einen Entwickler?',
     'contact.lead': 'Am schnellsten erreichen Sie mich per E-Mail.',
     'contact.location': 'Koszalin, Polen · offen für Remote-Arbeit',
 
@@ -246,6 +244,16 @@ const strings = {
     'js.minRead': 'Min. Lesezeit',
     'js.photosSoon': 'Fotos folgen bald.',
     'js.collectionError': 'Die Sammlung konnte nicht geladen werden.',
+    'gopher.q1': 'Ohne Musik wäre das Leben ein Irrtum. — Nietzsche',
+    'gopher.q2': 'Die Schönheit wird die Welt retten. — Dostojewski',
+    'gopher.q3': 'Hat man sein warum? des Lebens, so verträgt man sich fast mit jedem wie? — Nietzsche',
+    'gopher.q4': 'Der Mensch ist ein Wesen, das sich an alles gewöhnt. — Dostojewski',
+    'gopher.q5': 'Und wenn du lange in einen Abgrund blickst, blickt der Abgrund auch in dich hinein. — Nietzsche',
+    'gopher.q6': 'Auf eigene Weise zu irren ist besser, als auf fremde Weise recht zu haben. — Dostojewski',
+    'gopher.q7': 'Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können. — Nietzsche',
+    'gopher.q8': 'Wir müssen uns Sisyphos als einen glücklichen Menschen vorstellen. — Camus',
+    'gopher.q9': 'Das Leben kann nur rückwärts verstanden, aber nur vorwärts gelebt werden. — Kierkegaard',
+    'gopher.q10': 'Wovon man nicht sprechen kann, darüber muss man schweigen. — Wittgenstein',
   },
 };
 
@@ -279,7 +287,7 @@ if (lang !== 'en') {
 }
 
 // Translated text has a different height, so the scroll position survives a switch as
-// "this block, this far down" rather than pixels. offsetTop ignores the reveal transforms.
+// "this block, this far down" rather than pixels. offsetTop ignores hover transforms.
 const blocks = () => [...document.querySelectorAll('main :is(h1, h2, h3, p, li, dt, dd, summary, pre, figure)')];
 const pageTop = element => {
   let y = 0;
